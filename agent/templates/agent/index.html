@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Agent Demo</title>
+  <link rel="stylesheet" href="/static/agent/style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Django + Gemini</p>
+      <h1>SQL Agent for Products and Sales</h1>
+      <p class="subtitle">Create data, then ask questions in plain English.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Create Product</h2>
+        <form id="product-form">
+          <label>
+            Name
+            <input name="name" placeholder="Notebook" required />
+          </label>
+          <label>
+            SKU
+            <input name="sku" placeholder="NB-100" required />
+          </label>
+          <label>
+            Price
+            <input name="price" type="number" step="0.01" placeholder="12.50" required />
+          </label>
+          <button type="submit">Create Product</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Create Sale</h2>
+        <form id="sale-form">
+          <label>
+            Product ID
+            <input name="product_id" type="number" placeholder="1" required />
+          </label>
+          <label>
+            Quantity
+            <input name="quantity" type="number" placeholder="3" required />
+          </label>
+          <label>
+            Unit Price
+            <input name="unit_price" type="number" step="0.01" placeholder="12.50" required />
+          </label>
+          <label>
+            Sold At (ISO)
+            <input name="sold_at" placeholder="2026-06-02T10:00:00Z" required />
+          </label>
+          <button type="submit">Create Sale</button>
+        </form>
+      </article>
+
+      <article class="card wide">
+        <h2>Ask the SQL Agent</h2>
+        <form id="agent-form">
+          <label>
+            Prompt
+            <textarea name="prompt" rows="4" placeholder="Top 5 products by revenue last month"></textarea>
+          </label>
+          <button type="submit">Run Query</button>
+        </form>
+        <pre id="agent-output" class="output">Waiting for a query...</pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/agent/app.js"></script>
+</body>
+</html>
